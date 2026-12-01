@@ -1,0 +1,865 @@
+<title>Capsule — Check your package &amp; Restaurant CRM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        skyTop: '#0068D6',
+                        skyMid: '#238DF2',
+                        skyBottom: '#82C6FC',
+                    },
+                    boxShadow: {
+                        'card': '0 28px 55px -12px rgba(0, 40, 90, 0.28), 0 8px 20px -6px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 36px 68px -12px rgba(0, 40, 90, 0.38), 0 14px 28px -6px rgba(0, 0, 0, 0.14)',
+                        'pill': '0 8px 32px -2px rgba(0, 45, 105, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Sky & Cumulus Cloud Atmosphere */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1C88F5 0%, #006CE0 42%, #3B9EF7 75%, #8CC8FC 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Realistic Layered CSS Cloud Formations with Parallax Support */
+        .cloud-layer {
+            position: fixed;
+            inset: -40px;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            transition: transform 0.25s ease-out;
+            will-change: transform;
+        }
+
+        .cloud-cluster {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.88) 0%, rgba(215, 238, 255, 0.45) 55%, rgba(130, 195, 255, 0) 75%);
+            filter: blur(20px);
+            animation: floatSlow 22s ease-in-out infinite alternate;
+        }
+
+        .cloud-billow {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.94) 0%, rgba(225, 242, 255, 0.62) 60%, rgba(160, 210, 255, 0) 80%);
+            filter: blur(13px);
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(0px) translateX(0px) scale(1); }
+            100% { transform: translateY(-16px) translateX(12px) scale(1.03); }
+        }
+
+        /* Entrance Animations */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-hero-in {
+            animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-hero-delay-1 {
+            opacity: 0;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+        }
+
+        .animate-hero-delay-2 {
+            opacity: 0;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+        }
+
+        /* Interactive Card Transitions */
+        .floating-card {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .floating-card:hover {
+            z-index: 40 !important;
+            box-shadow: 0 36px 68px -12px rgba(0, 40, 90, 0.38), 0 14px 28px -6px rgba(0, 0, 0, 0.14);
+        }
+
+        /* Specific Card Tilts matching reference layout */
+        .card-left {
+            transform: rotate(-7deg) translateY(8px);
+        }
+        .card-left:hover {
+            transform: rotate(-1.5deg) translateY(-8px) scale(1.035);
+        }
+
+        .card-center-back {
+            transform: rotate(-4deg) translateY(10px);
+        }
+        .card-center-back:hover {
+            transform: rotate(0deg) translateY(-10px) scale(1.045);
+        }
+
+        .card-center-front {
+            transform: rotate(-8deg) translateY(18px);
+        }
+        .card-center-front:hover {
+            transform: rotate(-1.5deg) translateY(0px) scale(1.045);
+        }
+
+        .card-right {
+            transform: rotate(9deg) translateY(12px);
+        }
+        .card-right:hover {
+            transform: rotate(2.5deg) translateY(-8px) scale(1.035);
+        }
+
+        /* Subtle Headline Overlap Blending */
+        .hero-headline {
+            letter-spacing: -0.038em;
+            line-height: 1.02;
+            text-shadow: 0 6px 34px rgba(0, 65, 145, 0.22);
+        }
+
+        /* Custom Modal Backdrop */
+        .modal-backdrop {
+            background: rgba(6, 24, 48, 0.52);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-screen selection:bg-white selection:text-blue-600">
+
+    <!-- Background Cumulus Clouds Layer -->
+    <div id="cloud-parallax" class="cloud-layer" aria-hidden="true">
+        <!-- Left Cloud Bank -->
+        <div class="cloud-cluster w-[440px] h-[440px] -left-24 top-[12%] opacity-75"></div>
+        <div class="cloud-billow w-[350px] h-[350px] -left-16 top-[28%] opacity-85"></div>
+        <div class="cloud-billow w-[480px] h-[420px] -left-20 bottom-[-60px] opacity-95"></div>
+        <div class="cloud-billow w-[390px] h-[330px] left-[12%] bottom-[-80px] opacity-90"></div>
+        
+        <!-- Right Cloud Bank -->
+        <div class="cloud-cluster w-[460px] h-[460px] -right-24 top-[10%] opacity-80" style="animation-delay: -6s;"></div>
+        <div class="cloud-billow w-[370px] h-[370px] -right-12 top-[30%] opacity-85"></div>
+        <div class="cloud-billow w-[520px] h-[440px] -right-24 bottom-[-60px] opacity-95"></div>
+        <div class="cloud-billow w-[410px] h-[350px] right-[12%] bottom-[-90px] opacity-90"></div>
+
+        <!-- Bottom Center Soft Horizon Mist -->
+        <div class="cloud-billow w-[780px] h-[330px] left-1/2 -translate-x-1/2 bottom-[-110px] opacity-95"></div>
+        <div class="cloud-cluster w-[520px] h-[290px] left-[32%] bottom-[4%] opacity-65" style="animation-delay: -12s;"></div>
+        <div class="cloud-cluster w-[520px] h-[290px] right-[32%] bottom-[6%] opacity-65" style="animation-delay: -4s;"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-30 w-full pt-5 sm:pt-6 px-4 flex flex-col items-center">
+        <nav class="w-full max-w-[560px] bg-white/15 backdrop-blur-md border border-white/25 rounded-full px-3.5 py-2 flex items-center justify-between shadow-pill">
+            <!-- Left Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 pl-1.5 group focus:outline-none">
+                <!-- Tilted White Capsule SVG Icon -->
+                <div class="w-6 h-6 flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="rotate(-38 12 12)">
+                            <rect x="6.5" y="2" width="11" height="20" rx="5.5" fill="white" fill-opacity="0.96"/>
+                            <path d="M6.5 12H17.5V16.5C17.5 19.5376 15.0376 22 12 22C8.96243 22 6.5 19.5376 6.5 16.5V12Z" fill="#CBE5FF"/>
+                        </g>
+                    </svg>
+                </div>
+                <span class="font-semibold text-[15px] tracking-tight text-white">Capsule</span>
+            </a>
+
+            <!-- Center Navigation Links (Desktop) -->
+            <div class="hidden sm:flex items-center gap-6 text-[13px] font-medium text-white/90">
+                <button onclick="openModal('pricing')" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-white hover:after:w-full after:transition-all">
+                    Pricing
+                </button>
+                
+                <!-- Company Dropdown -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1 hover:text-white transition-colors py-1">
+                        <span>Company</span>
+                        <svg class="w-3.5 h-3.5 opacity-80 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                        <div class="w-40 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/50 py-1.5 text-slate-800 text-xs font-medium overflow-hidden">
+                            <button onclick="openToast('About Capsule: All-in-one CRM & travel organization.')" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 hover:text-blue-600 transition-colors">About Us</button>
+                            <button onclick="openToast('We are hiring iOS & Full-Stack engineers!')" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 hover:text-blue-600 transition-colors">Careers</button>
+                            <button onclick="openToast('Press Kit & Brand Assets ready.')" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 hover:text-blue-600 transition-colors">Press</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Dropdown -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1 hover:text-white transition-colors py-1">
+                        <span>Help</span>
+                        <svg class="w-3.5 h-3.5 opacity-80 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                        <div class="w-44 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/50 py-1.5 text-slate-800 text-xs font-medium overflow-hidden">
+                            <button onclick="openToast('24/7 Priority Support Center')" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 hover:text-blue-600 transition-colors">Support Center</button>
+                            <button onclick="openToast('Forward bookings to trips@capsule.app')" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 hover:text-blue-600 transition-colors">Email Forwarding</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Controls: Mobile Menu Button + Log In Pill Button -->
+            <div class="flex items-center gap-1.5">
+                <button onclick="openModal('pricing')" class="sm:hidden bg-white/15 hover:bg-white/25 text-white text-[12px] font-medium px-3 py-1.5 rounded-full border border-white/20 transition-all">
+                    Pricing
+                </button>
+                <button onclick="openModal('login')" class="bg-white/25 hover:bg-white/35 active:scale-95 text-white text-[13px] font-semibold px-4 py-1.5 rounded-full border border-white/25 transition-all shadow-xs">
+                    Log in
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pt-8 pb-12 max-w-6xl mx-auto w-full">
+        
+        <!-- Main Headline -->
+        <h1 class="animate-hero-in hero-headline text-center font-semibold text-white text-[44px] sm:text-[64px] md:text-[78px] lg:text-[86px] max-w-4xl mx-auto select-none relative z-10">
+            Check your<br>
+            package
+        </h1>
+
+        <!-- Center Floating UI Cards Container (Overlapping the bottom line of the headline) -->
+        <div class="animate-hero-delay-1 relative z-20 -mt-5 sm:-mt-8 md:-mt-10 mb-12 sm:mb-14 w-full max-w-[940px] flex flex-wrap lg:flex-nowrap items-center justify-center gap-4 sm:gap-2 md:gap-0 px-2">
+            
+            <!-- CARD 1: Left White Tilted Card -->
+            <div onclick="openModal('add')" role="button" tabindex="0" class="floating-card card-left cursor-pointer bg-white text-slate-900 rounded-[24px] p-5 w-[255px] sm:w-[265px] shadow-card border border-white/90 relative z-20 lg:-mr-3 focus:outline-none focus:ring-4 focus:ring-white/40">
+                <p class="text-[14.5px] leading-[1.45] font-medium text-slate-800 tracking-tight mb-5">
+                    Manage your flights,
+                    <span class="inline-flex items-center align-middle mx-0.5 text-blue-500">
+                        <!-- Blue Airplane Icon -->
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
+                    </span>
+                    bookings and documents
+                    <span class="inline-flex items-center align-middle mx-0.5 text-blue-500">
+                        <!-- Calendar / Ticket Icon -->
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" fill="#EBF5FF"/>
+                            <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    directly in one app
+                    <span class="inline-flex items-center align-middle ml-0.5 text-blue-500">
+                        <!-- Document Icon -->
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#EBF5FF"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                            <line x1="8" y1="17" x2="13" y2="17"/>
+                        </svg>
+                    </span>
+                </p>
+
+                <button type="button" class="w-full bg-[#141416] hover:bg-black text-white text-[12px] font-medium py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+                    <span class="w-3.5 h-3.5 rounded-full border border-white/60 flex items-center justify-center text-[10px] leading-none">+</span>
+                    <span>Add your stuff</span>
+                </button>
+            </div>
+
+            <!-- CENTER GROUP: Overlapping Norway (Back) + USA (Front) Cards -->
+            <div class="relative flex items-center justify-center mx-1 sm:mx-3 my-2 lg:my-0">
+                
+                <!-- CARD 2: Center-Left White Card (Norway - Partially Behind) -->
+                <div onclick="openToast('Trip to Norway: 12 Days starting Thu, 5 Dec')" role="button" tabindex="0" class="floating-card card-center-back cursor-pointer bg-white/95 backdrop-blur-sm text-slate-900 rounded-[24px] p-4 w-[165px] sm:w-[175px] h-[185px] shadow-card border border-white relative z-10 -mr-14 sm:-mr-16 flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-white/40">
+                    <!-- Top Flag -->
+                    <div>
+                        <div class="w-8 h-6 rounded-[4px] overflow-hidden shadow-xs border border-slate-100">
+                            <svg viewBox="0 0 22 16" class="w-full h-full">
+                                <rect width="22" height="16" fill="#BA0C2F"/>
+                                <path d="M6 0h4v16H6z" fill="#ffffff"/>
+                                <path d="M0 6h22v4H0z" fill="#ffffff"/>
+                                <path d="M7 0h2v16H7z" fill="#00205B"/>
+                                <path d="M0 7h22v2H0z" fill="#00205B"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Trip Info -->
+                    <div class="pt-4">
+                        <div class="text-[11px] font-semibold text-blue-500 mb-0.5">Norway</div>
+                        <div class="text-[22px] font-bold tracking-tight text-slate-900 leading-tight">12 Days</div>
+                        <div class="text-[11px] font-medium text-slate-400 mt-1">Thu, 5 Dec</div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Center-Right Dark Black Tilted Card (USA - Foreground) -->
+                <div onclick="openToast('Flight WE1786 (#WE97553) to USA — 25 Days')" role="button" tabindex="0" class="floating-card card-center-front cursor-pointer bg-[#0B0C0E] text-white rounded-[24px] p-4 sm:p-5 w-[195px] sm:w-[205px] h-[195px] shadow-card border border-white/15 relative z-30 flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-white/40">
+                    <!-- Top Header: US Flag & Flight Code -->
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="w-9 h-6 rounded-[4px] overflow-hidden shrink-0 shadow-sm">
+                            <svg viewBox="0 0 28 20" class="w-full h-full">
+                                <rect width="28" height="20" fill="#B22234"/>
+                                <path d="M0 2.8h28M0 5.7h28M0 8.5h28M0 11.4h28M0 14.2h28M0 17.1h28" stroke="#FFFFFF" stroke-width="1.4"/>
+                                <rect width="12" height="10.5" fill="#3C3B6E"/>
+                                <circle cx="3" cy="2.5" r="0.6" fill="#fff"/><circle cx="6" cy="2.5" r="0.6" fill="#fff"/><circle cx="9" cy="2.5" r="0.6" fill="#fff"/>
+                                <circle cx="4.5" cy="4.5" r="0.6" fill="#fff"/><circle cx="7.5" cy="4.5" r="0.6" fill="#fff"/>
+                                <circle cx="3" cy="6.5" r="0.6" fill="#fff"/><circle cx="6" cy="6.5" r="0.6" fill="#fff"/><circle cx="9" cy="6.5" r="0.6" fill="#fff"/>
+                                <circle cx="4.5" cy="8.5" r="0.6" fill="#fff"/><circle cx="7.5" cy="8.5" r="0.6" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <div class="text-right leading-tight">
+                            <div class="text-[12px] font-semibold tracking-wide text-white/95">WE1786</div>
+                            <div class="text-[9.5px] font-medium text-neutral-500 mt-0.5">#WE97553</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Section: Country, Days & Vertical Plane Path -->
+                    <div class="flex items-end justify-between mt-3">
+                        <div>
+                            <div class="text-[11px] font-semibold text-blue-400 mb-0.5">USA</div>
+                            <div class="text-[23px] font-bold tracking-tight text-white leading-tight">25 Days</div>
+                            <div class="text-[11px] font-medium text-neutral-400 mt-1">Fri, 18 Dec</div>
+                        </div>
+
+                        <!-- Two Small Blue Airplane Icons Connected by Vertical Dashed Line -->
+                        <div class="flex flex-col items-center justify-between h-[66px] pr-0.5">
+                            <svg class="w-3.5 h-3.5 text-blue-500 fill-current" viewBox="0 0 24 24">
+                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                            </svg>
+                            <div class="w-[1.5px] flex-1 my-1 border-l-[1.5px] border-dashed border-neutral-600"></div>
+                            <svg class="w-3.5 h-3.5 text-blue-400 fill-current rotate-180" viewBox="0 0 24 24">
+                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: Right White Tilted Flight Route Card -->
+            <div onclick="openModal('live')" role="button" tabindex="0" class="floating-card card-right cursor-pointer bg-white text-slate-900 rounded-[24px] p-4 sm:p-5 w-[195px] sm:w-[205px] shadow-card border border-white/90 relative z-20 lg:-ml-2 focus:outline-none focus:ring-4 focus:ring-white/40">
+                <!-- Departure Row -->
+                <div class="flex items-center justify-between">
+                    <span class="text-[15px] font-semibold tracking-tight text-slate-900">New Jersey</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/>
+                    </svg>
+                </div>
+
+                <!-- Flight Times & Dashed Connector -->
+                <div class="my-2.5 pl-0.5 flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-blue-500 fill-current rotate-45 shrink-0" viewBox="0 0 24 24">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
+                        <span class="text-[11px] font-medium text-slate-400">6:00pm</span>
+                    </div>
+
+                    <div class="h-4 ml-[6px] border-l-[1.5px] border-dashed border-blue-300 my-0.5"></div>
+
+                    <div class="flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-blue-400 fill-current rotate-[135deg] shrink-0" viewBox="0 0 24 24">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
+                        <span class="text-[11px] font-medium text-slate-400">8:45pm</span>
+                    </div>
+                </div>
+
+                <!-- Arrival Row -->
+                <div class="flex items-center justify-between mb-3.5">
+                    <span class="text-[15px] font-semibold tracking-tight text-slate-900">California</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10M17 17H8M17 17V8"/>
+                    </svg>
+                </div>
+
+                <!-- Black Pill Button -->
+                <button type="button" class="w-full bg-[#141416] hover:bg-black text-white text-[12px] font-medium py-2.5 px-4 rounded-full transition-colors shadow-sm">
+                    Check it live
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Bottom Section: Subtext & Primary CTAs -->
+        <div class="animate-hero-delay-2 relative z-20 flex flex-col items-center text-center max-w-md mx-auto">
+            <p class="text-[15px] sm:text-[16.5px] leading-[1.5] font-normal text-white/95 mb-6 drop-shadow-xs">
+                Everything related to travelling<br>
+                stored in one place. Never<br>
+                forget anything important.
+            </p>
+
+            <!-- Action Buttons Row -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <!-- White Pill CTA Button with Black Apple Logo -->
+                <button onclick="openModal('download')" class="group bg-white hover:bg-blue-50/95 active:scale-95 text-slate-950 font-semibold text-[14.5px] px-6 py-3.5 rounded-full shadow-card flex items-center gap-2.5 transition-all duration-200">
+                    <svg class="w-4 h-4 fill-current text-black -mt-0.5 transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+                    </svg>
+                    <span>Download for iOS</span>
+                </button>
+
+                <!-- Quick Packages CTA -->
+                <button onclick="openModal('pricing')" class="bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-md text-white font-semibold text-[14.5px] px-6 py-3.5 rounded-full border border-white/30 shadow-pill flex items-center gap-2 transition-all duration-200">
+                    <span>Explore CRM Packages</span>
+                    <span class="text-xs">→</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Interactive Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-[92vw]">
+        <div class="bg-slate-900/95 backdrop-blur-md text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-2xl border border-white/15 flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse shrink-0"></span>
+            <span id="toast-message" class="truncate">Notification</span>
+        </div>
+    </div>
+
+    <!-- Interactive Modal Dialog -->
+    <div id="modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white text-slate-900 rounded-[28px] max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-slate-100 transform scale-95 opacity-0 transition-all duration-200 my-auto" id="modal-box">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    <h3 id="modal-title" class="font-bold text-lg sm:text-xl tracking-tight text-slate-900">Capsule</h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition-colors">
+                    ✕
+                </button>
+            </div>
+            <div id="modal-body" class="text-sm text-slate-600 leading-relaxed mb-6">
+                <!-- Dynamic Modal Content -->
+            </div>
+            <button id="modal-footer-btn" onclick="closeModal()" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-medium text-sm py-3 rounded-full transition-colors">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Subtle Mouse Parallax for Background Clouds
+        document.addEventListener('mousemove', (e) => {
+            const clouds = document.getElementById('cloud-parallax');
+            if (!clouds) return;
+            const x = (e.clientX / window.innerWidth - 0.5) * -18;
+            const y = (e.clientY / window.innerHeight - 0.5) * -14;
+            clouds.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+
+        // Close modal on Escape key press
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Render the 3 CRM Category Boxes inside the Pricing Modal
+        function showPricingCategories() {
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            title.textContent = 'Select CRM Package';
+            body.innerHTML = `
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">Pick a business type to see simple plans.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                    
+                    <!-- Box 1: Restaurant CRM (Active & Clickable) -->
+                    <div onclick="showRestaurantPackages()" class="cursor-pointer group rounded-2xl border-2 border-blue-600 bg-blue-50/40 hover:bg-blue-50/80 p-5 flex flex-col justify-between transition-all shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                                    <!-- Crisp Fork & Knife SVG -->
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                                    </svg>
+                                </span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full">Active</span>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Restaurant CRM</h4>
+                            <p class="text-xs text-slate-600 mt-1">Website, digital menu &amp; QR ordering.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-blue-100 flex items-center justify-between text-xs font-semibold text-blue-600">
+                            <span>See 3 Plans</span>
+                            <span class="transition-transform group-hover:translate-x-1">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Box 2: Real Estate CRM (Active & Clickable) -->
+                    <div onclick="showRealEstatePackages()" class="cursor-pointer group rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 hover:bg-indigo-50/80 p-5 flex flex-col justify-between transition-all shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                                    <!-- Crisp Building SVG -->
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                                        <path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+                                    </svg>
+                                </span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full">Active</span>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Real Estate CRM</h4>
+                            <p class="text-xs text-slate-600 mt-1">Billboard QR project site &amp; 8 tools.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-indigo-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                            <span>See Features</span>
+                            <span class="transition-transform group-hover:translate-x-1">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Box 3: School Tuition CRM Software (Inactive / Coming Soon) -->
+                    <div onclick="openToast('School Tuition CRM Software is coming soon!')" class="cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100/80 p-5 flex flex-col justify-between opacity-75 transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center">
+                                    <!-- Crisp Graduation Cap SVG -->
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                                    </svg>
+                                </span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full">Soon</span>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-800">School Tuition CRM</h4>
+                            <p class="text-xs text-slate-500 mt-1">Student fees &amp; batch management.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-medium text-slate-400">
+                            <span>Coming Soon</span>
+                            <span>—</span>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        // Render the 3 Restaurant System Packages inside the Pricing Modal
+        function showRestaurantPackages() {
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            title.textContent = 'Restaurant CRM Plans';
+            body.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <p class="text-xs sm:text-sm text-slate-500">Pick a restaurant plan:</p>
+                    <button onclick="showPricingCategories()" class="shrink-0 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3.5 py-1.5 rounded-full transition-colors">
+                        ← Back
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                    
+                    <!-- Tier 1: Starter Restaurant Package -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between hover:border-blue-300 transition-colors">
+                        <div>
+                            <h4 class="text-base font-bold text-slate-900">Starter Restaurant Package</h4>
+                            <div class="mt-2.5 mb-3">
+                                <span class="text-2xl font-extrabold text-slate-900">$79</span>
+                                <span class="block text-xs font-semibold text-blue-600 mt-0.5">₹8,000 INR</span>
+                            </div>
+                            <ul class="space-y-2 text-xs text-slate-700">
+                                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span>Professional website</span></li>
+                                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span>Digital menu</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openPackageEnquiry('Starter Restaurant Package', '$79 / ₹8,000', 'restaurant')" class="mt-5 w-full py-2.5 px-4 rounded-full bg-slate-900 hover:bg-black text-white text-xs font-semibold transition-colors">
+                            Select Starter
+                        </button>
+                    </div>
+
+                    <!-- Tier 2: Restaurant Pro -->
+                    <div class="rounded-2xl border-2 border-blue-600 bg-blue-50/40 p-5 flex flex-col justify-between relative shadow-md">
+                        <span class="absolute -top-3 right-4 bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Popular</span>
+                        <div>
+                            <h4 class="text-base font-bold text-slate-900">Restaurant Pro</h4>
+                            <div class="mt-2.5 mb-3">
+                                <span class="text-2xl font-extrabold text-slate-900">$699</span>
+                            </div>
+                            <ul class="space-y-2 text-xs text-slate-700">
+                                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span>Website + Digital menu</span></li>
+                                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span>Table booking automation</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openPackageEnquiry('Restaurant Pro', '$699', 'restaurant')" class="mt-5 w-full py-2.5 px-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs">
+                            Select Pro
+                        </button>
+                    </div>
+
+                    <!-- Tier 3: Restaurant Premium -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-950 text-white p-5 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <h4 class="text-base font-bold text-white">Restaurant Premium</h4>
+                            <div class="mt-2.5 mb-3">
+                                <span class="text-2xl font-extrabold text-white">$2,500</span>
+                            </div>
+                            <ul class="space-y-2 text-xs text-neutral-300">
+                                <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span><span>Advanced website</span></li>
+                                <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span><span>QR table ordering</span></li>
+                                <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span><span>Custom automation</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openPackageEnquiry('Restaurant Premium', '$2,500', 'restaurant')" class="mt-5 w-full py-2.5 px-4 rounded-full bg-white hover:bg-neutral-100 text-slate-950 text-xs font-semibold transition-colors">
+                            Select Premium
+                        </button>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        // Render Real Estate CRM: Billboard QR Project Website + All 8 Features (Clean & Concise)
+        function showRealEstatePackages() {
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            title.textContent = 'Real Estate QR System';
+            body.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <p class="text-xs sm:text-sm text-slate-500">Scan a billboard QR code to open the project website with all 8 features:</p>
+                    <button onclick="showPricingCategories()" class="shrink-0 text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-1.5 rounded-full transition-colors">
+                        ← Back
+                    </button>
+                </div>
+
+                <!-- Clean 8-Feature Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left mb-5">
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                        <span class="text-xs font-semibold text-slate-900">Project overview</span>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                        <span class="text-xs font-semibold text-slate-900">Property details</span>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+                        <span class="text-xs font-semibold text-slate-900">Photos &amp; videos</span>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">4</span>
+                        <span class="text-xs font-semibold text-slate-900">Google Maps</span>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">5</span>
+                        <span class="text-xs font-semibold text-slate-900">Available units</span>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">6</span>
+                        <span class="text-xs font-semibold text-slate-900">Enquiry form</span>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">7</span>
+                        <span class="text-xs font-semibold text-slate-900">WhatsApp contact</span>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">8</span>
+                        <span class="text-xs font-semibold text-slate-900">Site visit booking</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Package Action Bar -->
+                <div class="rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-center sm:text-left">
+                        <div class="text-sm font-bold text-slate-900">Project Website + Billboard QR + All 8 Tools</div>
+                        <div class="text-xs text-slate-600">Instant scan on any phone — no app needed.</div>
+                    </div>
+                    <button onclick="openPackageEnquiry('Real Estate QR Website (8 Tools)', 'Custom Quote', 'realestate')" class="w-full sm:w-auto shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-colors">
+                        Get Started →
+                    </button>
+                </div>
+            `;
+        }
+
+        // Interactive Quick Booking / Enquiry Form when a user picks a package
+        function openPackageEnquiry(packageName, priceLabel, category = 'restaurant') {
+            const modalBox = document.getElementById('modal-box');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            modalBox.classList.remove('max-w-3xl');
+            modalBox.classList.add('max-w-md');
+
+            const isRealEstate = category === 'realestate';
+            const entityLabel = isRealEstate ? 'Developer / Project Name' : 'Restaurant Name';
+            const entityPlaceholder = isRealEstate ? 'e.g. Skyline Heights Residency' : 'e.g. The Spice Route';
+            const backAction = isRealEstate ? "openModal('pricing'); showRealEstatePackages();" : "openModal('pricing'); showRestaurantPackages();";
+
+            title.textContent = 'Get Started';
+            body.innerHTML = `
+                <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-3.5 mb-4 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-600">Selected Package</div>
+                        <div class="font-bold text-slate-900 text-sm">${packageName}</div>
+                    </div>
+                    <span class="shrink-0 font-bold text-slate-900 text-xs bg-white px-3 py-1 rounded-full border border-blue-100">${priceLabel}</span>
+                </div>
+                <form onsubmit="event.preventDefault(); closeModal(); openToast('Request received for ${packageName}! We will contact you shortly.');" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">${entityLabel}</label>
+                        <input type="text" required placeholder="${entityPlaceholder}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-slate-900 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp or Email</label>
+                        <input type="text" required placeholder="+91 98765 43210 or contact@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-slate-900 text-xs">
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" onclick="${backAction}" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+                            ← Back
+                        </button>
+                        <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs py-2.5 rounded-xl transition-colors shadow-xs">
+                            Confirm Package Request
+                        </button>
+                    </div>
+                </form>
+            `;
+        }
+
+        // Interactive Modal Helper
+        function openModal(type) {
+            const modal = document.getElementById('modal');
+            const modalBox = document.getElementById('modal-box');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            modalBox.classList.remove('max-w-sm', 'max-w-md', 'max-w-3xl');
+
+            if (type === 'pricing') {
+                modalBox.classList.add('max-w-3xl');
+                showPricingCategories();
+            } else {
+                modalBox.classList.add('max-w-sm');
+            }
+
+            if (type === 'download') {
+                title.textContent = 'Download Capsule for iOS';
+                body.innerHTML = `
+                    <p class="mb-4">Scan with your iPhone camera or continue directly to the App Store to sync all your flights and documents.</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <div class="font-semibold text-slate-900">Capsule iOS 18+</div>
+                            <div class="text-xs text-slate-500">Free • Offline Access • Live Activities</div>
+                        </div>
+                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">4.9 ★</span>
+                    </div>
+                `;
+            } else if (type === 'login') {
+                title.textContent = 'Sign in to Capsule';
+                body.innerHTML = `
+                    <form onsubmit="event.preventDefault(); closeModal(); openToast('Signed in to your Capsule vault!');" class="space-y-3">
+                        <input type="email" required placeholder="you@domain.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-slate-900">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl transition-colors">
+                            Continue with Email
+                        </button>
+                    </form>
+                `;
+            } else if (type === 'add') {
+                title.textContent = 'Add Flight or Document';
+                body.innerHTML = `
+                    <p class="mb-3">Upload a boarding pass PDF, booking confirmation, or enter a flight code:</p>
+                    <div class="flex gap-2">
+                        <input id="flight-input" type="text" placeholder="e.g. WE1786" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 uppercase text-slate-900">
+                        <button onclick="const val = document.getElementById('flight-input').value || 'WE1786'; closeModal(); openToast('Added ' + val.toUpperCase() + ' to your Capsule!');" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-xl transition-colors">
+                            Add
+                        </button>
+                    </div>
+                `;
+            } else if (type === 'live') {
+                title.textContent = 'New Jersey → California';
+                body.innerHTML = `
+                    <div class="bg-slate-950 text-white rounded-2xl p-4 space-y-3">
+                        <div class="flex justify-between items-center text-xs text-neutral-400">
+                            <span>STATUS: ON TIME</span>
+                            <span class="text-emerald-400 font-semibold">● LIVE</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <div class="text-lg font-bold">EWR</div>
+                                <div class="text-xs text-neutral-400">6:00 PM EST</div>
+                            </div>
+                            <div class="flex-1 border-t border-dashed border-neutral-700 mx-4 relative">
+                                <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-blue-400 text-xs">✈</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold">LAX</div>
+                                <div class="text-xs text-neutral-400">8:45 PM PST</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modalBox.classList.remove('scale-95', 'opacity-0');
+                modalBox.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        // Close Modal Helper
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const modalBox = document.getElementById('modal-box');
+            modalBox.classList.remove('scale-100', 'opacity-100');
+            modalBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 180);
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'modal') {
+                closeModal();
+            }
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function openToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
